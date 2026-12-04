@@ -60,7 +60,7 @@ WR-Ausgang u_WR ─ Kopplungsinduktivität 70 mH ─ Trenntrafo 400/230 V ─ Ne
 - **Stromoberschwingungen:** I_n = U_n / (n·X) → fallen mit 1/n² ab
 - **Bei U_WR1 = U_N und θ = 0:** I₁ ≈ 0, der Strom besteht nur aus Oberschwingungen (Integral von «Rechteck minus Sinus»).
 - **P vs. P₁:** u_N ist fast sinusförmig, daher P ≈ P₁. **Q (PM3000) = √(S² − P²)** enthält die Verzerrungsblindleistung und wird nie 0; erst Q₁ geht durch 0.
-- **Q₁ = 0 finden:** Bei festem P ist dort I₁ minimal (U₁·I₁ ≈ P). Der PM3000-Phasenwinkel der 1. Harmonischen ist immer 0° (Bezug auf die eigene Grundschwingung) und deshalb nicht verwendbar.
+- **Q₁ = 0 finden:** Bei festem P ist dort I₁ minimal (U₁·I₁ ≈ P). Korrektur (Rückmeldung Dozent, 4.12.2026): Am PM3000 ist nur der Phasenwinkel der **Spannungs**grundschwingung 0° (Bezug); der Winkel der **Strom**grundschwingung ist φ₁, damit Q₁ = U₁·I₁·sin φ₁. Taste «FUND» zeigt Grundschwingungsgrössen direkt an.
 - **Pulsmuster:** Kerben bzw. PWM reduzieren U_WR1 pro Volt Udc (Rechteck 0.9, eliminiert ≈ 0.8–0.9 des Rechtecks, Sinus-PWM ≈ 0.6–0.7) → für denselben Lastpunkt braucht es ein höheres Udc. Sinus-PWM schiebt die Oberschwingungen zur Schaltfrequenz, wo die Drossel stark dämpft. Höhere Schaltfrequenz bedeutet mehr Schaltverluste und mehr EMV.
 - **Halbleiter:** sperrt die volle Udc (plus Überschwinger); führt i_N während seines Leitintervalls, abhängig von der Stromrichtung im IGBT oder in der Diode.
 

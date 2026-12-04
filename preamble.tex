@@ -13,6 +13,7 @@
 \usepackage{subcaption}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[european]{circuitikz}
 % Farben der Zeigerdiagramme
 \colorlet{cU}{blue!75!black}\colorlet{cI}{red!80!black}\colorlet{cD}{gray}
 \colorlet{cP}{green!50!black}\colorlet{cQ}{orange!90!black}
@@ -37,6 +38,20 @@
 \newcommand{\uWR}{u_{\mathrm{WR}}}
 \newcommand{\iN}{i_{\mathrm{N}}}
 \newcommand{\Th}{\vartheta}
+\newcommand{\ThA}{\vartheta_{\mathrm A}}
+\newcommand{\ThOff}{\vartheta_{\mathrm{Off}}}
+
+% Ersatzschaltung mit Zählpfeilen (Grundschwingung), Argument: Skalierung
+\newcommand{\Ersatzschaltung}[1]{%
+  \begin{tikzpicture}[scale=#1,transform shape,>={Stealth[length=2mm]},every node/.style={font=\small}]
+    \draw (0,0) to[sV] (0,2) -- (1.2,2) to[cute inductor,l=$\mathrm jX$] (3.4,2) -- (4.6,2) to[sV] (4.6,0) -- (0,0);
+    \draw[->,thick,cI] (0.3,2.35) -- (1.0,2.35) node[midway,above] {$\underline I$};
+    \draw[->,thick] (-0.6,1.7) -- (-0.6,0.3) node[midway,left] {$\underline U_{\mathrm N}$};
+    \draw[->,thick,cU] (5.2,1.7) -- (5.2,0.3) node[midway,right] {$\underline U_{\mathrm{WR1}}$};
+    \draw[->,thick,cD] (1.4,1.35) -- (3.2,1.35) node[midway,below] {$\Delta\underline U$};
+    \node[align=center,font=\scriptsize] at (0,-0.55) {Netz~2\\(über Trafo)};
+    \node[align=center,font=\scriptsize] at (4.6,-0.55) {Wechselrichter\\(Grundschwingung)};
+  \end{tikzpicture}}
 
 % Gemeinsamer Stil für Diagramme
 \pgfplotsset{

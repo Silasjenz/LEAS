@@ -6,7 +6,16 @@ Grundlage dieses Kapitels ist das Kapitel «Wechselrichter» des ET+A-Skripts~\c
 
 \subsection{Wirk- und Blindleistung}
 
-Die Kopplungsinduktivität verbindet zwei Spannungsquellen: den Wechselrichter mit der Grundschwingung $\underline{U}_{\mathrm{WR1}}$ und das Netz~2 (einphasig, über den Trenntransformator angeschlossen) mit $\underline{U}_{\mathrm N}$. Die Spannung $\underline{U}_{\mathrm N}$ wird als Bezugszeiger gewählt, $\underline{U}_{\mathrm{WR1}}$ eilt um den Winkel $\Th$ nach. Bei vernachlässigtem Widerstand fliesst der Strom
+Die Kopplungsinduktivität verbindet zwei Spannungsquellen: den Wechselrichter mit der Grundschwingung $\underline{U}_{\mathrm{WR1}}$ und das Netz~2 (einphasig, über den Trenntransformator angeschlossen) mit $\underline{U}_{\mathrm N}$. Abbildung~\ref{fig:ersatz} zeigt die Ersatzschaltung mit den Zählpfeilen, die im ganzen Bericht gelten. Der Strom $\underline I$ zählt vom Netz~2 in den Wechselrichter; am Wechselrichter gilt damit das Verbraucherzählpfeilsystem. Die Spannung $\underline{U}_{\mathrm N}$ wird als Bezugszeiger gewählt, $\underline{U}_{\mathrm{WR1}}$ eilt um den Winkel $\Th$ nach. Aus der Masche folgt $\underline U_{\mathrm N}=\Delta\underline U+\underline U_{\mathrm{WR1}}$ mit $\Delta\underline U=\mathrm jX\underline I$.
+
+\begin{figure}[htbp]
+  \centering
+  \Ersatzschaltung{1}
+  \caption{Ersatzschaltung für die Grundschwingung mit Zählpfeilen. $\underline I$ zählt vom Netz~2 in den Wechselrichter (Verbraucherzählpfeil am Wechselrichter, $P>0$ bedeutet Bezug aus dem Netz~2); $\Delta\underline U=\underline U_{\mathrm N}-\underline U_{\mathrm{WR1}}=\mathrm jX\underline I$ ist die Spannung an der Kopplungsinduktivität. Im Zeitbereich gilt entsprechend $L\,\mathrm d\iN/\mathrm dt=\uN-\uWR$.}
+  \label{fig:ersatz}
+\end{figure}
+
+Bei vernachlässigtem Widerstand fliesst der Strom
 \begin{equation}
   \underline{I} = \frac{\underline{U}_{\mathrm N}-\underline{U}_{\mathrm{WR1}}}{\mathrm{j}X},
   \qquad \underline{U}_{\mathrm{WR1}} = U_{\mathrm{WR1}}\,\mathrm{e}^{-\mathrm{j}\Th},
@@ -41,7 +50,7 @@ Ist $U_{\mathrm{WR1}}=\UN$ und $\Th=0$, so verschwindet der Grundschwingungsstro
 
 \subsection{Leistungsgrössen mit Oberschwingungen}
 
-Die Wirkleistung $P$ ist der Mittelwert von $u\cdot i$ über alle Frequenzen, $P_1=U_1 I_1\cos\varphi_1$ gehört zur Grundschwingung (Index 1). Da die Netzspannung nahezu sinusförmig ist, gilt $P\approx P_1$. Der PM\,3000 bildet $Q=\sqrt{S^2-P^2}$; diese Grösse enthält die Verzerrungsblindleistung und wird deshalb nie null. Erst die Grundschwingungsblindleistung $Q_1=\pm\sqrt{(U_1I_1)^2-P_1^2}$ kann durch null gehen. Der Phasenwinkel der 1.\ Harmonischen ist am PM\,3000 immer $\SI{0}{\degree}$, weil er auf die eigene Grundschwingung bezogen ist, und eignet sich deshalb nicht zur Bestimmung von $Q_1$. Bei festem $P$ liegt $Q_1=0$ dort, wo $I_1$ minimal wird. Der Leistungsfaktor $\lambda=P/S$ ist wegen der Oberschwingungen kleiner als $\cos\varphi_1$.
+Die Wirkleistung $P$ ist der Mittelwert von $u\cdot i$ über alle Frequenzen, $P_1=U_1 I_1\cos\varphi_1$ gehört zur Grundschwingung (Index 1). Da die Netzspannung nahezu sinusförmig ist, gilt $P\approx P_1$. Der PM\,3000 bildet $Q=\sqrt{S^2-P^2}$; diese Grösse enthält die Verzerrungsblindleistung und wird deshalb nie null. Erst die Grundschwingungsblindleistung $Q_1=\pm\sqrt{(U_1I_1)^2-P_1^2}$ kann durch null gehen. Am PM\,3000 lässt sich $Q_1$ direkt bestimmen: In der Harmonischenanzeige ist der Phasenwinkel der Spannungsgrundschwingung definitionsgemäss \SI{0}{\degree} (Bezug), der angezeigte Phasenwinkel der Stromgrundschwingung ist damit $\varphi_1$, und es gilt $Q_1=U_1I_1\sin\varphi_1$. Noch einfacher zeigt das Gerät mit der Taste «FUND» die Grundschwingungsgrössen ($U_1$, $I_1$, $P_1$, $Q_1$) direkt an. Bei festem $P$ liegt $Q_1=0$ dort, wo $I_1$ minimal wird. Der Leistungsfaktor $\lambda=P/S$ ist wegen der Oberschwingungen kleiner als $\cos\varphi_1$.
 
 \subsection{Pulsmuster}
 
