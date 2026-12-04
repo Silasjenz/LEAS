@@ -1,0 +1,142 @@
+% !TEX root = ../main.tex
+\section{Ergebnisse}
+\label{sec:messungen}
+
+\subsection{Grundfrequenztaktung (Aufgabe 6.1.1)}
+\label{sec:messung611}
+
+Eingestellt wurden $\ThA\approx\SI{0}{\degree}$ und $\Udc=\SI{259}{\volt}$, sodass $U_{\mathrm{WR1}}\approx\UN$ ist. Der Strom besteht im Wesentlichen aus Oberschwingungen und hat die erwartete Form aus Abbildung~\ref{fig:strom_vorb} (Abbildung~\ref{fig:611}). Die gemessenen Harmonischen stimmen sehr gut mit \eqref{eq:rechteck} überein (Tabelle~\ref{tab:611}).
+
+Der Grundschwingungsstrom betrug bei uns noch $I_1=\SI{0.827}{\ampere}$, weil wir nur $\Udc$ abgeglichen und den Winkel bei $\ThA\approx0$ belassen haben. Wegen des Winkel-Offsets ist dann $\Th\approx\SI{-4.7}{\degree}$, was rund \SI{19}{\volt} Spannungsdifferenz und $I_1\approx\SI{0.87}{\ampere}$ ergibt. Mit nachgestelltem Winkel lässt sich $I_1$ fast auf null bringen (\SI{0.03}{\ampere} bei der Nachmessung des Dozenten).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\linewidth]{Scan_20261113_101112.jpg}
+  \caption{Aufgabe 6.1.1, Grundfrequenztaktung bei $\Udc=\SI{259}{\volt}$, $\ThA\approx\SI{0}{\degree}$ (13.11.2026): rechteckförmige Wechselrichterspannung, sinusförmige Netzspannung und Netzstrom (Magenta). Skalen: \SI{200}{\volt}/div, \SI{2}{\ampere}/div, \SI{5}{\milli\second}/div.}
+  \label{fig:611}
+\end{figure}
+\begin{table}[htbp]
+  \centering
+  \caption{Oberschwingungen bei Grundfrequenztaktung, $\Udc=\SI{259}{\volt}$. $U_n$ in \% von $U_1$, $I_n$ in \% von $I_1=\SI{0.827}{\ampere}$. Theoretisch ist $I_1=0$ für $U_{\mathrm{WR1}}=\UN$ und $\Th=0$; der gemessene Restwert stammt vom nicht kompensierten Winkel-Offset (siehe Text).}
+  \label{tab:611}
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    & Ordnung $n$ & 1 & 3 & 5 & 7 \\
+    \midrule
+    $U_n$ & gemessen & \SI{233.3}{\volt} & \SI{33.42}{\percent} & \SI{19.87}{\percent} & \SI{14.32}{\percent} \\
+    $U_n$ & Theorie ($0.9\,\Udc/n$) & \SI{233.1}{\volt} & \SI{33.3}{\percent} & \SI{20.0}{\percent} & \SI{14.3}{\percent} \\
+    \midrule
+    $I_n$ & gemessen & \SI{0.827}{\ampere} & \SI{145}{\percent} & \SI{50.5}{\percent} & \SI{28.4}{\percent} \\
+    $I_n$ & Theorie & $\approx0$ (ideal) & \SI{142}{\percent} & \SI{51}{\percent} & \SI{26}{\percent} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Wirk- und Blindleistung einstellen (Aufgabe 6.1.2)}
+\label{sec:messung612}
+
+Bei $\Udc=\SI{258.7}{\volt}$ wurde $\ThA$ von \SI{-20}{\degree} bis \SI{+20}{\degree} variiert. $P$ verläuft sinusförmig, wird aber erst bei $\ThA\approx\SI{4.7}{\degree}$ null; daraus folgt der Winkel-Offset. Über dem korrigierten Winkel $\Th=\ThA-\SI{4.7}{\degree}$ aufgetragen, liegen die Messpunkte höchstens rund \SI{7}{\percent} neben der Theoriekurve nach \eqref{eq:PQ} (Abbildung~\ref{fig:PQ1theta}). Die Theoriekurve von $Q_1$ zeigt, dass bei grösserem Winkel auch die Blindleistung zunimmt (bei $\Th=\pm\SI{25}{\degree}$ rund \SI{200}{\VAr}); $Q_1$ selbst haben wir nicht abgelesen.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[rep,xlabel={wirksamer Winkel $\Th$ in \si{\degree}},ylabel={$P$ in W, $Q_1$ in var},
+        legend pos=south east,xmin=-30,xmax=30]
+      \addplot[thick,domain=-30:30,samples=61]{230*232.83*sin(x)/22};
+      \addlegendentry{$P$ (Theorie)}
+      \addplot[thick,dashed,domain=-30:30,samples=61]{230*(230-232.83*cos(x))/22};
+      \addlegendentry{$Q_1$ (Theorie)}
+      \addplot[only marks,mark=*] coordinates {(-24.7,-1057.5) (-14.7,-660) (-4.7,-210) (5.3,240) (15.3,678)};
+      \addlegendentry{$P$ gemessen}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{$P(\Th)$ und $Q_1(\Th)$ nach \eqref{eq:PQ} für $\UN=\SI{230}{\volt}$, $U_{\mathrm{WR1}}=0.9\cdot\SI{258.7}{\volt}=\SI{232.8}{\volt}$, $X=\SI{22}{\ohm}$ (berechnet) sowie die gemessenen Werte von $P$ (Messreihe mit $\ThA=-20^\circ$ bis $+20^\circ$ bei $\Udc=\SI{258.7}{\volt}$), aufgetragen über $\Th=\ThA-\SI{4.7}{\degree}$. $Q_1$ wurde nicht gemessen.}
+  \label{fig:PQ1theta}
+\end{figure}
+
+Bei $\ThA=0$ wurde dann $\Udc$ von \SI{150}{\volt} bis \SI{350}{\volt} variiert (Abbildung~\ref{fig:PUdc}). Das gemessene $Q$ hat sein Minimum bei $\Udc\approx\SI{250}{\volt}$ bis \SI{275}{\volt}, also dort, wo $U_{\mathrm{WR1}}\approx\UN$ ist (Theorie: \SI{256}{\volt}). Darunter ist der Wechselrichter untererregt, darüber übererregt. Das Minimum liegt nicht bei null, sondern bei rund \SI{340}{\VAr}, weil $Q$ die Verzerrungsblindleistung der Oberschwingungsströme enthält (berechnet etwa \SI{295}{\VAr}); erst $Q_1$ würde durch null gehen. $P$ bleibt vergleichsweise klein; dass es nicht null ist, liegt am Winkel-Offset.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[rep,xlabel={$\Udc$ in V},ylabel={$P$ in W, $Q$ in var},
+        legend pos=north east,xmin=125,xmax=375]
+      \addplot[thick,mark=*] table[x=udc_V,y=P_W,col sep=comma]{data/udc_reihe.csv};
+      \addlegendentry{$P$}
+      \addplot[thick,dashed,mark=square*] table[x=udc_V,y=Q_var,col sep=comma]{data/udc_reihe.csv};
+      \addlegendentry{$Q$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{$P(\Udc)$ und $Q(\Udc)$ bei $\ThA=\SI{0}{\degree}$ (Messwerte; $Q$ bei \SI{350}{\volt} nicht notiert).}
+  \label{fig:PUdc}
+\end{figure}
+
+\subsection{Pulsmuster vergleichen (Aufgaben 6.2.1 und 6.2.2)}
+\label{sec:messung621}
+
+Alle Muster wurden am selben Lastpunkt $P\approx\SI{1.15}{\kilo\watt}$, $Q_1\approx0$ verglichen (die Anleitung nennt \SI{1.5}{\kilo\watt}; für den Vergleich zählt nur, dass der Lastpunkt für alle gleich ist). Tabelle~\ref{tab:621_einst} zeigt die nötige Zwischenkreisspannung: Je stärker ein Muster das Rechteck zerteilt, desto kleiner ist $U_{\mathrm{WR1}}$ pro Volt $\Udc$, und desto höher muss $\Udc$ sein.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Einstellungen am Lastpunkt $P\approx\SI{1.15}{\kilo\watt}$, $Q_1\approx0$. Die Werte für «3.\ und 5.\ eliminiert» und die Grundfrequenztaktung stammen aus der Nachmessung vom 27.11.2026. $U_{\mathrm{WR1}}/\Udc$ berechnet mit $U_{\mathrm{WR1}}\approx\SI{254}{\volt}$ (Pulsmuster) bzw.\ $0.9\,\Udc$ (Rechteck).}
+  \label{tab:621_einst}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Pulsmuster & $\Udc$ in V & $\ThA$ in \si{\degree} & $U_{\mathrm{WR1}}/\Udc$ \\
+    \midrule
+    Grundfrequenztaktung & 284 & 28.0 & 0.90 \\
+    3.\ und 5.\ eliminiert & 342 & 29.8 & 0.74 \\
+    Trägerverfahren fein & 358 & 29.8 & 0.71 \\
+    Trägerverfahren grob & 363 & 29.8 & 0.70 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Die Oszillogramme in Abbildung~\ref{fig:621} zeigen den Unterschied deutlich. Bei Grundfrequenztaktung ist der Strom stark verzerrt, bei «3.\ und 5.\ eliminiert» dreieckförmig mit Knicken an den Kerben, beim Trägerverfahren grob zackig und beim Trägerverfahren fein nahezu glatt mit kleinem Schaltrippel. Das \textbf{beste Muster ist das Trägerverfahren fein}: Eine Nachmessung des Dozenten ergab dafür $I_3=\SI{1.3}{\percent}$ und $I_5=\SI{6}{\percent}$. Der Preis sind eine höhere Zwischenkreisspannung (\SI{358}{\volt} statt \SI{284}{\volt}) und mehr Schaltverluste. Am Lastpunkt ist $\cos\varphi_1\approx1$; $\lambda$ ist wegen der Oberschwingungen kleiner und beim feinen Trägerverfahren am grössten (nicht gemessen).
+
+Beim Trägerverfahren grob liegt der Strom in Gegenphase zu $\uN$; das Oszillogramm zeigt also einen Betriebspunkt mit $P<0$ und nicht den notierten Lastpunkt. Vermutlich hat beim Verstellen von $\Udc$ und Winkel die Leistungsrichtung gewechselt.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.48\linewidth}
+    \includegraphics[width=\linewidth]{Scan_20261120_095904.jpg}
+    \caption{Trägerverfahren fein, $\Udc=\SI{358}{\volt}$}
+    \label{fig:621_fein}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \includegraphics[width=\linewidth]{Scan_20261120_103938.jpg}
+    \caption{Trägerverfahren grob, $\Udc=\SI{363}{\volt}$}
+    \label{fig:621_grob}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[t]{0.48\linewidth}
+    \includegraphics[width=\linewidth]{3_5_eliminiert.jpeg}
+    \caption{«3.\ und 5.\ eliminiert», $\Udc=\SI{342}{\volt}$, $\ThA=\SI{29.8}{\degree}$ (27.11.2026)}
+    \label{fig:621_elim}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \includegraphics[width=\linewidth]{Grundferquenztaktung.jpeg}
+    \caption{Grundfrequenztaktung (Referenz), $\Udc=\SI{284}{\volt}$, $\ThA=\SI{28}{\degree}$ (27.11.2026, \SI{5}{\milli\second}/div)}
+    \label{fig:621_rechteck}
+  \end{subfigure}
+  \caption{Oszillogramme am Lastpunkt $P\approx\SI{1.15}{\kilo\watt}$, $Q_1\approx0$. (a) und (b) vom 20.11.2026: Wechselrichterspannung (Cyan), Netzspannung (Gelb), Netzstrom (Magenta). (c) und (d) aus der Nachmessung vom 27.11.2026: Wechselrichterspannung (Gelb), Netzspannung (Cyan), Netzstrom (Magenta). Skalen: \SI{200}{\volt}/div, \SI{5}{\ampere}/div, \SI{2.5}{\milli\second}/div (Teilbild (d): \SI{5}{\milli\second}/div).}
+  \label{fig:621}
+\end{figure}
+
+\subsection{Halbleiter (Aufgabe 6.3)}
+\label{sec:messung63}
+
+Bei Grundfrequenztaktung zeigen die Spannungen über zwei Halbleitern komplementäre Rechtecke mit einem Hub von rund \SI{290}{\volt}, also der vollen Zwischenkreisspannung (Abbildung~\ref{fig:halbleiter_mess}). Bei \SI{200}{\volt}/div sind keine Überschwinger zu erkennen. Im Leitintervall führt der Schalter den Netzstrom (je nach Stromrichtung der IGBT oder die antiparallele Diode); dieser ändert bei jeder Schaltflanke seine Steigung.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\linewidth]{Scan_20261120_102240.jpg}
+  \caption{Aufgabe 6.3, Oszillogramm (20.11.2026, 09:58). Skalen: \SI{200}{\volt}/div (CH1, CH2), \SI{5}{\ampere}/div (CH3), \SI{2.5}{\milli\second}/div.}
+  \label{fig:halbleiter_mess}
+\end{figure}
+
+\subsection{Drehzahl der Asynchronmaschine (Aufgabe 6.4)}
+\label{sec:messung64}
+
+Im Leerlauf lief die ASM mit der Synchrondrehzahl von \SI{1500}{\per\minute}, bei $|P|\approx\SI{1.1}{\kilo\watt}$ im Generatorbetrieb mit \SI{1505}{\per\minute} und im Motorbetrieb mit \SI{1488.8}{\per\minute} (Typenschild bei Nennlast: \SI{1430}{\per\minute}). Die Drehzahl ist also praktisch konstant. Dass sie im Motorbetrieb stärker abweicht, liegt an den Verlusten in Wechselrichter und GM, die im Motorbetrieb zur Leistung der ASM dazukommen und im Generatorbetrieb abgezogen werden, und daran, dass $M(n)$ bei Statorwiderstand $R_1\neq0$ nicht symmetrisch zur Synchrondrehzahl ist.

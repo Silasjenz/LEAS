@@ -1,0 +1,73 @@
+% !TEX root = ../main.tex
+\section{Grundlagen}
+\label{sec:theorie}
+
+Grundlage ist das Kapitel «Wechselrichter» des ET+A-Skripts~\cite{skript}.
+
+\subsection{Wirk- und Blindleistung}
+
+Für die Grundschwingung lässt sich der Wechselrichter am Netz wie in Abbildung~\ref{fig:ersatz} darstellen: zwei Spannungsquellen $\underline U_{\mathrm N}$ und $\underline U_{\mathrm{WR1}}$, verbunden über die Reaktanz $X$. Mit $\underline U_{\mathrm N}$ als Bezug und dem um $\Th$ nacheilenden $\underline U_{\mathrm{WR1}}$ gilt
+\begin{equation}
+  P=\frac{\UN\,U_{\mathrm{WR1}}\,\sin\Th}{X},
+  \qquad
+  Q_1=\frac{\UN\,\bigl(\UN-U_{\mathrm{WR1}}\cos\Th\bigr)}{X}.
+  \label{eq:PQ}
+\end{equation}
+Die Wirkleistung wird also hauptsächlich über den Winkel $\Th$ eingestellt, die Blindleistung über die Amplitude $U_{\mathrm{WR1}}$ und damit über $\Udc$, wie bei einer Synchronmaschine am Netz (Abbildung~\ref{fig:zeiger612}). Ganz entkoppelt sind die beiden nicht: Mit wachsendem $|\Th|$ nimmt auch $Q_1$ zu.
+
+\begin{figure}[htbp]
+  \centering
+  \Ersatzschaltung{1}
+  \caption{Ersatzschaltung für die Grundschwingung mit Zählpfeilen. $\underline I$ zählt vom Netz~2 in den Wechselrichter ($P>0$: Bezug aus dem Netz~2); $\Delta\underline U=\underline U_{\mathrm N}-\underline U_{\mathrm{WR1}}=\mathrm jX\underline I$. Im Zeitbereich gilt $L\,\mathrm d\iN/\mathrm dt=\uN-\uWR$.}
+  \label{fig:ersatz}
+\end{figure}
+
+\input{sections/fig_zeiger612}
+
+\subsection{Oberschwingungen bei Grundfrequenztaktung}
+
+Bei Grundfrequenztaktung ist $\uWR$ ein Rechteck mit $\pm\Udc$. Es enthält nur ungerade Ordnungen $n$:
+\begin{equation}
+  U_{\mathrm{WR},n}=\frac{4}{\pi\sqrt2}\,\frac{\Udc}{n}\approx 0.9\,\frac{\Udc}{n},
+  \qquad
+  I_n=\frac{U_{\mathrm{WR},n}}{n\,X}.
+  \label{eq:rechteck}
+\end{equation}
+Die Spannungsoberschwingungen fallen mit $1/n$, die Stromoberschwingungen wegen der mit $n$ wachsenden Reaktanz mit $1/n^2$. Ist $U_{\mathrm{WR1}}=\UN$ und $\Th=0$ (also $\Udc\approx\SI{256}{\volt}$), so ist der Grundschwingungsstrom null, und der Strom besteht nur aus Oberschwingungen. Aus $L\,\mathrm d\iN/\mathrm dt=\uN-\uWR$ folgt für die erste Halbperiode
+\begin{equation}
+  \iN(\omega t)=-\frac{1}{X}\Bigl[\Udc\cdot\bigl(\omega t-\tfrac{\pi}{2}\bigr)+\hat U_{\mathrm N}\cos\omega t\Bigr],
+  \qquad \iN(\omega t+\pi)=-\iN(\omega t),
+  \label{eq:strom_vorb}
+\end{equation}
+der Verlauf in Abbildung~\ref{fig:strom_vorb} mit einem Scheitelwert von etwa \SI{3.5}{\ampere}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[rep,height=3.6cm,xlabel={$\omega t$ in \si{\degree}},ylabel={$u$ in V},
+        xmin=0,xmax=360,xtick={0,90,...,360},ymin=-400,ymax=400,
+        legend style={at={(0.5,1.04)},anchor=south,legend columns=2,font=\small}]
+      \addplot[thick,domain=0:360,samples=721]{ifthenelse(x<180,255.46,-255.46)};
+      \addlegendentry{$\uWR$ (Rechteck)}
+      \addplot[thick,dashed,domain=0:360,samples=361]{325.27*sin(x)};
+      \addlegendentry{$\uN$}
+    \end{axis}
+  \end{tikzpicture}
+
+  \begin{tikzpicture}
+    \begin{axis}[rep,height=3.6cm,xlabel={$\omega t$ in \si{\degree}},ylabel={$\iN$ in A},
+        xmin=0,xmax=360,xtick={0,90,...,360},ymin=-5,ymax=5]
+      \addplot[thick,domain=0:360,samples=721]{ifthenelse(x<180,-(255.46*(x*pi/180-pi/2)+325.27*cos(x))/21.99,(255.46*((x-180)*pi/180-pi/2)+325.27*cos(x-180))/21.99)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Berechnete Spannungen (oben) und Strom $\iN$ (unten, Zählpfeil nach Abbildung~\ref{fig:ersatz}) bei Grundfrequenztaktung mit $U_{\mathrm{WR1}}=\UN$ und $\Th=0$, nach \eqref{eq:strom_vorb}.}
+  \label{fig:strom_vorb}
+\end{figure}
+
+\subsection{Leistungsgrössen mit Oberschwingungen}
+
+Da die Netzspannung nahezu sinusförmig ist, gilt $P\approx P_1$. Das $Q$ des PM\,3000 ist dagegen $\sqrt{S^2-P^2}$ und enthält die Verzerrungsblindleistung; es wird deshalb nie null. Die Grundschwingungsblindleistung $Q_1$ zeigt das PM\,3000 mit der Taste «FUND» direkt an (oder über den Phasenwinkel $\varphi_1$ der Stromgrundschwingung, $Q_1=U_1I_1\sin\varphi_1$). Der Leistungsfaktor ist $\lambda=\cos\varphi_1/\sqrt{1+\mathrm{THD}_I^2}$ und wegen der Oberschwingungen kleiner als $\cos\varphi_1$.
+
+\subsection{Pulsmuster}
+
+Pulsmuster mit eliminierten Oberschwingungen setzen Kerben an berechneten Winkeln und entfernen gezielt einzelne Ordnungen. Beim Trägerverfahren folgt die Pulsbreite einem sinusförmigen Sollwert; die Oberschwingungen liegen dann um die Schaltfrequenz, wo die Induktivität stark dämpft. Beide Verfahren verkleinern $U_{\mathrm{WR1}}$ pro Volt $\Udc$, sodass für denselben Lastpunkt eine höhere Zwischenkreisspannung nötig ist; eine höhere Schaltfrequenz bedeutet ausserdem mehr Schaltverluste.

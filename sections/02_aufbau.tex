@@ -1,10 +1,8 @@
 % !TEX root = ../main.tex
-\section{Versuchsaufbau und Messung}
+\section{Versuchsaufbau}
 \label{sec:aufbau}
 
-\subsection{Leistungskreis}
-
-Der Aufbau war fertig verkabelt (Abbildung~\ref{fig:blockschaltbild}). Die Asynchronmaschine (ASM) wird aus dem Netz~1 gespeist und treibt über die gemeinsame Welle die Gleichstrommaschine (GM). Der Anker der GM liegt am Zwischenkreis des einphasigen Wechselrichters (WR). Die Zwischenkreisspannung $\Udc$ wird über den Erregerstrom der GM (Klemmen F1/F2) eingestellt, die Drehzahl wird von der ASM praktisch konstant gehalten. Der Wechselrichterausgang ist über die Kopplungsinduktivität und einen Trenntransformator mit dem Netz~2 verbunden.
+Eine Asynchronmaschine (ASM) am Netz~1 hält die Drehzahl praktisch konstant und ist über die Welle mit einer Gleichstrommaschine (GM) gekuppelt (Abbildung~\ref{fig:blockschaltbild}). Der Anker der GM speist den Zwischenkreis des Wechselrichters; die Zwischenkreisspannung $\Udc$ wird über den Erregerstrom der GM eingestellt. Der Wechselrichter, eine IGBT-Vollbrücke mit antiparallelen Dioden, ist über eine Kopplungsinduktivität von \SI{70}{\milli\henry} ($X=\omega L\approx\SI{22}{\ohm}$) und einen Trenntransformator $400/230$\,V mit dem Netz~2 verbunden. Je nach Leistungsrichtung arbeitet die GM als Motor und die ASM als Generator oder umgekehrt.
 
 \begin{figure}[htbp]
   \centering
@@ -34,91 +32,35 @@ Der Aufbau war fertig verkabelt (Abbildung~\ref{fig:blockschaltbild}). Die Async
   \label{fig:blockschaltbild}
 \end{figure}
 
-Der Wechselrichter ist ein synchronisierbarer Einphasenwechselrichter mit IGBT-Vollbrücke und antiparallelen Dioden, geteiltem Zwischenkreiskondensator (Mittelpunkt M.P.) und einem antiparallelen Koppelschalter auf der AC-Seite. Er hängt auf der \SI{230}{\volt}-Seite des Trenntransformators; bei einer Zwischenkreisspannung von $\Udc=\SI{259}{\volt}$ wurde eine Grundschwingung der Wechselrichterspannung von $U_1\approx\SI{233}{\volt}$ gemessen (Abschnitt~\ref{sec:messung611}).
-
-Am Bedienfeld lassen sich der Winkel $\ThA$ zwischen Wechselrichter- und Netzspannung (Tasten $\leftarrow$ $\rightarrow$), die Gleichspannung (Tasten $\uparrow$ $\downarrow$, wirkt auf die GM-Erregung), das Impulsmuster, die Synchronisation und das Koppeln bzw.\ Entkoppeln bedienen. Zur Verfügung stehen die geschlossene Rechteckschwingung (Grundfrequenztaktung), die Muster mit eliminierter 3.\ bis 5., 3.\ bis 9.\ und 3.\ bis 21.\ Oberschwingung sowie das Trägerverfahren (sinusbewertet) fein und grob.
-
-Über dieses Bedienfeld wird die Ansteuerung der H-Brücke eingestellt (Abbildung~\ref{fig:bedienfeld}). Mit «Impulsmuster wählen» wird festgelegt, nach welchem Muster die IGBTs der Brücke schalten; die Leuchtdioden zeigen das aktive Muster an. Die Tasten unter der Winkelanzeige verschieben die Ausgangsspannung der Brücke gegenüber dem Netz um den Winkel $\Th$, die Pfeiltasten neben dem Zeigerinstrument verändern über die Erregung der GM die Gleichspannung $\Udc$, mit der die Brücke gespeist wird. Mit «synchronisieren» und «koppeln/entkoppeln» wird die Brücke auf das Netz synchronisiert und zugeschaltet, mit «Wechselrichter EIN/AUS» werden die Schaltsignale ein- und ausgeschaltet. Die Fehleranzeigen melden Überstrom, IGBT- und Steuerungsfehler, die mit «quittieren» zurückgesetzt werden. Bei den Versuchen mit den verschiedenen Pulsmustern (Aufgabe~6.2.1) lösten beim Verstellen von $\Udc$ und Winkel einmal die Fehleranzeigen «Überstrom» und «IGBT» aus; bei welchem Betriebspunkt genau, wurde nicht notiert. Im Bild ist die Grundfrequenztaktung (geschlossene Rechteckschwingung) bei $\ThA=\SI{-15.0}{\degree}$ und $\Udc\approx\SI{280}{\volt}$ eingestellt, der Wechselrichter ist eingeschaltet und gekoppelt.
+Am Bedienfeld (Abbildung~\ref{fig:bedienfeld}) werden der Winkel $\ThA$ zwischen Wechselrichter- und Netzspannung, die Gleichspannung $\Udc$ und das Pulsmuster eingestellt; zur Wahl stehen die Grundfrequenztaktung (Rechteck), Muster mit eliminierten Oberschwingungen (3.\ und 5., 3.\ bis 9., 3.\ bis 21.) sowie das Trägerverfahren (sinusbewertete Pulsbreitenmodulation) fein und grob. Der Wechselrichter wird auf das Netz synchronisiert und zugeschaltet. Bei den Versuchen mit den Pulsmustern lösten beim Verstellen von $\Udc$ und Winkel einmal die Fehleranzeigen «Überstrom» und «IGBT» aus.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\linewidth]{Messaufbau_Einstellungen.jpg}
+  \includegraphics[width=0.55\linewidth]{Messaufbau_Einstellungen.jpg}
   \caption{Bedienfeld des Wechselrichters zur Einstellung der H-Brücke: Impulsmuster, Winkel $\ThA$, Gleichspannung $\Udc$, Synchronisieren und Koppeln sowie Fehleranzeigen.}
   \label{fig:bedienfeld}
 \end{figure}
 
-\subsection{Geräte und Messpunkte}
-
-Die Entkopplungsinduktivität hat \SI{70}{\milli\henry} (\SI{30}{\ampere}); bei \SI{50}{\hertz} ist $X=\omega L\approx\SI{22}{\ohm}$. Hinzu kommen ein Einphasentransformator $400/230$\,V (\SI{25}{\ampere}), eine Gleichstrommaschine (\SI{6}{\kilo\watt}, \SI{500}{\volt}) und eine Asynchronmaschine (\SI{5.5}{\kilo\watt}, $3\times\SI{400}{\volt}$). Die Messgeräte stehen mit ihren Inventarnummern in Tabelle~\ref{tab:geraete}. Der Spannungswahlschalter des PM\,3000 schaltet zwischen $\uN$ (Stellung «Netz») und $\uWR$ (Stellung «WR») um; der Strom ist immer $\iN$. Tabelle~\ref{tab:messpunkte} nennt die Messpunkte.
+Gemessen wurde mit einem Power-Analyzer PM\,3000 ($P$, $Q$, Harmonische; ein Wahlschalter legt $\uN$ oder $\uWR$ an den Spannungseingang, der Strom ist immer $\iN$) und einem Oszilloskop mit zwei Trennverstärkern und einer Stromzange (Tabelle~\ref{tab:geraete}).
 
 \begin{table}[htbp]
   \centering
   \caption{Verwendete Messgeräte.}
   \label{tab:geraete}
   \small
-  \begin{tabular}{@{}lllp{3.9cm}@{}}
+  \begin{tabular}{@{}llll@{}}
     \toprule
     Gerät & Typ & Inventar-Nr. & Verwendung \\
     \midrule
-    Power-Analyzer & Voltech PM\,3000 & ET11 100 & $P$, $Q$, Harmonische von $\uN$, $\uWR$, $\iN$ \\
+    Power-Analyzer & Voltech PM\,3000 & ET11 100 & $P$, $Q$, Harmonische \\
     Oszilloskop & Tektronix TPS2014 (4 Kanäle, isoliert) & ET11 523 & Zeitverläufe \\
-    Trennverstärker 1 & -- & ET11 068 & $\uN$ bzw.\ $\uWR$ ans Oszilloskop \\
-    Trennverstärker 2 & -- & ET11 187 & $\uN$ bzw.\ $\uWR$ ans Oszilloskop \\
-    Stromzange & -- & ET11 092 & $\iN$ ans Oszilloskop \\
+    Trennverstärker 1 & -- & ET11 068 & $\uN$, $\uWR$ \\
+    Trennverstärker 2 & -- & ET11 187 & $\uN$, $\uWR$ \\
+    Stromzange & -- & ET11 092 & $\iN$ \\
     Multimeter & Metra Hit 18S & Q32 & $\Udc$ \\
-    Drehzahlmesser & optisch & -- & Drehzahl der ASM \\
+    Drehzahlmesser & optisch & -- & Drehzahl ASM \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
-  \centering
-  \caption{Messpunkte der Grössen.}
-  \label{tab:messpunkte}
-  \small
-  \begin{tabular}{@{}ll@{}}
-    \toprule
-    Grösse & Messort \\
-    \midrule
-    $\uN$ & WR-Bedienfeld, Buchse zwischen Koppelschalter und Kopplungsinduktivität \\
-    $\uWR$ & WR-Bedienfeld, Buchse zwischen Kopplungsinduktivität und H-Brücke \\
-    $\iN$ & Stromzange an der Kopplungsinduktivität \\
-    $\Udc$ & Wechselrichter-Bedienfeld, Klemmen $+$ und $-$ \\
-    $u_{\mathrm{Halbleiter}}$ & $+$ gegen obere $\uWR$-Buchse (oberer Schalter, linker Zweig) \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Abbildung~\ref{fig:anschluss} zeigt die Messanschlüsse am Wechselrichter. Das Multimeter Metra Hit 18S ist an den Klemmen $+$ und $-$ des Zwischenkreises angeschlossen und misst $\Udc$ (im Bild \SI{290.94}{\volt}). Im Schaltbild auf dem Bedienfeld ist die Kopplungsinduktivität als Rechteck zwischen dem antiparallelen Koppelschalter und der H-Brücke dargestellt. Die beiden roten Messleitungen liegen an den oberen Buchsen links und rechts dieser Induktivität, die beiden schwarzen an der unteren AC-Leitung; deren zwei Buchsen gehören zum selben Leiter. Gegen die untere Leitung misst die linke rote Leitung (zwischen Koppelschalter und Induktivität) die Netzspannung $\uN$ und die rechte rote Leitung (zwischen Induktivität und Brücke) die Wechselrichterspannung $\uWR$. Die Leitungen führen zu den zwei Trennverstärkern (links im Bild), deren Ausgänge am Oszilloskop angeschlossen sind.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.8\linewidth]{Messaufbau_Anschluss.jpg}
-  \caption{Messanschlüsse am Wechselrichter: Multimeter an $+$/$-$ für $\Udc$, rote Messleitungen links ($\uN$) und rechts ($\uWR$) der Kopplungsinduktivität, schwarze an der unteren AC-Leitung, Trennverstärker links im Bild.}
-  \label{fig:anschluss}
-\end{figure}
-
-Abbildung~\ref{fig:oszi} zeigt die Anschlüsse am Oszilloskop. Auf Kanal~1 und Kanal~2 liegen über die beiden Trennverstärker die Wechselrichterspannung $\uWR$ und die Netzspannung $\uN$; die Zuordnung zu den beiden Kanälen ist nicht auf allen Oszillogrammen identisch. Eine Ausnahme ist Aufgabe~6.3, bei der Kanal~1 und 2 die Spannungen über den Halbleitern zeigen (Abschnitt~\ref{sec:messung63}). Kanal~3 ist die Stromzange, die an der Kopplungsinduktivität den Netzstrom $\iN$ misst.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.8\linewidth]{Messaufbau_Oszi.jpg}
-  \caption{Anschlüsse am Oszilloskop: Kanal~1 und 2 über die Trennverstärker ($\uWR$ und $\uN$, bei Aufgabe~6.3 Halbleiterspannungen), Kanal~3 Stromzange an der Kopplungsinduktivität ($\iN$).}
-  \label{fig:oszi}
-\end{figure}
-
-Für die Leistungsbetrachtung stand der Spannungswahlschalter des PM\,3000 auf «Netz». Nur für die Spannungsoberschwingungen von $\uWR$ wurde auf «WR» umgeschaltet; die Strom-Oberschwingungen wurden in Stellung «Netz» abgelesen.
-
-\subsection{Vorzeichenkonvention}
-\label{sec:vorzeichen}
-
-Die Zählpfeile sind in der Ersatzschaltung in Abbildung~\ref{fig:ersatz} (Abschnitt~\ref{sec:theorie}) festgelegt und gelten für den ganzen Bericht: Der Strom $\iN$ bzw.\ $\underline I$ zählt vom Netz~2 in den Wechselrichter (Verbraucherzählpfeil am Wechselrichter). Die Stromzange war so angeschlossen, dass sie diese Richtung positiv misst.
-
-Positive Wirkleistung $P>0$ bedeutet Leistungsfluss aus dem Netz~2 über Trenntransformator, Kopplungsinduktivität und Wechselrichter in die Gleichstrommaschine. Der Wechselrichter arbeitet dabei als Gleichrichter, die GM als Motor und die ASM als Generator, der in das Netz~1 speist. Bei $P<0$ wird Leistung in das Netz~2 zurückgespeist (Wechselrichterbetrieb, GM als Generator, ASM als Motor). Für den Winkel werden zwei Symbole verwendet:
-\begin{itemize}
-  \item $\ThA$ ist der am Bedienfeld \emph{angezeigte} Winkel. Alle Einstellungen, Tabellen und Messreihen geben $\ThA$ an.
-  \item $\Th$ ist der \emph{wirksame} Winkel, um den die Grundschwingung von $\uWR$ gegenüber $\uN$ nacheilt. Theorie und Zeigerdiagramme verwenden $\Th$; ein positives $\Th$ gehört zu $P>0$.
-\end{itemize}
-Die beiden unterscheiden sich um einen Offset, $\Th=\ThA-\ThOff$. Am 13.11.2026 war $\ThOff\approx\SI{4.7}{\degree}$ (Abschnitt~\ref{sec:messung612}); der Offset ist aber nicht konstant (Abschnitt~\ref{sec:diskussion}). Die Blindleistung $Q$ des PM\,3000 ist als $\sqrt{S^2-P^2}$ definiert und daher immer positiv; sie enthält die Verzerrungsblindleistung.
-
-Die Winkelanzeige am Wechselrichter hat ein anderes Vorzeichen als die in der Vorlesung verwendete Darstellung: Ein positiver angezeigter Winkel bedeutet, dass $\uWR$ nacheilt, und führt zu Leistungsbezug aus dem Netz~2. Geplant war, den Lastpunkt im Wechselrichterbetrieb (Rückspeisung, $P<0$) zu fahren. Wegen des Vorzeichens der Anzeige wurde der Lastpunkt in Abschnitt~\ref{sec:messung621} jedoch mit $P>0$ gefahren, also im Gleichrichterbetrieb mit der GM als Motor und der ASM als Generator. Für die Aussagen des Berichts spielt das keine Rolle: Nach \eqref{eq:PQ} hängt der Betrag von $P$ nur von $|\sin\Th|$ ab und $Q_1$ nur von $\cos\Th$, und die Oberschwingungen von $\uWR$ sind nach \eqref{eq:rechteck} unabhängig von $\Th$ und damit von der Leistungsrichtung. Für die Drehzahlmessung (Abschnitt~\ref{sec:messung64}) wurden beide Leistungsrichtungen gefahren.
+\paragraph{Zählrichtung und Winkel.} Der Strom $\iN$ zählt vom Netz~2 in den Wechselrichter (Ersatzschaltung in Abbildung~\ref{fig:ersatz}); $P>0$ bedeutet also Leistungsbezug aus dem Netz~2. Der am Bedienfeld \emph{angezeigte} Winkel $\ThA$ ist nicht genau der \emph{wirksame} Winkel $\Th$ zwischen den Grundschwingungen von $\uN$ und $\uWR$: Der Wechselrichter synchronisiert nicht genau, es gilt $\Th=\ThA-\ThOff$ mit einem Offset von einigen Grad, der nicht konstant ist (bei uns $\ThOff\approx\SI{4.7}{\degree}$, bei einer Nachmessung des Dozenten am 4.12.2026 rund \SI{3.5}{\degree}).
